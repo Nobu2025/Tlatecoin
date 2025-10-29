@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enviar Remesas | Tlatebank</title>
+  <link rel="stylesheet" href="../css/remesas.css">
+  <script src="https://kit.fontawesome.com/a2d9d5c6a0.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Tlatebank</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="pagos.html">Pagos</a>
+      <a href="micro_creditos.html">Microcréditos</a>
+      <a href="#" class="active">Remesas</a>
+    </nav>
+  </header>
+
+  <section class="remesas-container">
+    <div class="remesas-card">
+      <h2><i class="fa-solid fa-paper-plane"></i> Enviar Remesa</h2>
+      <p>Transfiere fondos a cualquier parte del mundo sin intermediarios.</p>
+
+      <form class="formulario">
+        <label>Nombre del destinatario:</label>
+        <input type="text" placeholder="Ej. Ana López">
+
+        <label>Dirección de wallet destino:</label>
+        <input type="text" placeholder="Ej. 0xEFGH5678...">
+
+        <label>Monto a enviar (TLC):</label>
+        <input type="number" placeholder="Ej. 100">
+
+        <button type="submit">Enviar Remesa</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Tlatebank. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

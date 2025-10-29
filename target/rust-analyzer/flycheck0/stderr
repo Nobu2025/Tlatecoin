@@ -1,0 +1,9 @@
+    Updating crates.io index
+error: failed to select a version for `tower-http`.
+    ... required by package `tlatipay v0.1.0 (C:\Users\uriel\OneDrive\Escritorio\practica_cargo)`
+versions that meet the requirements `^0.4` are: 0.4.4, 0.4.3, 0.4.2, 0.4.1, 0.4.0
+
+package `tlatipay` depends on `tower-http` with feature `serve-dir` but `tower-http` does not have that feature.
+
+
+failed to select a version for `tower-http` which could resolve this conflict

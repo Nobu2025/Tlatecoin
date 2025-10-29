@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitar Wallet - Tlatebank</title>
+  <link rel="stylesheet" href="../css/solicitar_wallet.css" />
+  <script src="https://kit.fontawesome.com/a2d9d5c6a0.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Tlatebank</h1>
+  </header>
+
+  <main class="container">
+    <h2>Solicitar nueva Wallet</h2>
+    <form class="wallet-form">
+      <label>Nombre del titular:</label>
+      <input type="text" placeholder="Ej. Juan Pérez" required>
+
+      <label>Correo asociado:</label>
+      <input type="email" placeholder="ejemplo@correo.com" required>
+
+      <label>Selecciona tipo de red:</label>
+      <select>
+        <option>Ethereum (ERC-20)</option>
+        <option>Stellar</option>
+        <option>Polygon</option>
+        <option>Binance Smart Chain</option>
+      </select>
+
+      <label>Moneda principal:</label>
+      <select>
+        <option>Tlatecoin (TLT)</option>
+        <option>USDC</option>
+        <option>ETH</option>
+      </select>
+
+      <button type="submit">Generar Wallet</button>
+    </form>
+
+    <section class="wallet-info">
+      <h3>Información de la Wallet</h3>
+      <p><strong>Red:</strong> Ethereum (ERC-20)</p>
+      <p><strong>Dirección:</strong> 0x82Fa4b3cB345a9e45C1a0bFb...</p>
+      <p><strong>Comisión:</strong> 0.0025 TLT por transacción</p>
+      <p><strong>Límite del dispositivo:</strong> 10,000 TLT</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Tlatebank. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

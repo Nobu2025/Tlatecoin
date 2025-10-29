@@ -1,0 +1,93 @@
+:root {
+  --color-primary: #6B21A8;
+  --color-accent: #A855F7;
+  --color-soft: #F3E8FF;
+  --color-deep: #4C1D95;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--color-soft);
+  margin: 0;
+}
+
+.topbar {
+  background-color: var(--color-deep);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 1rem;
+}
+
+nav a:hover, .active {
+  color: var(--color-accent);
+}
+
+.creditos-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1rem;
+}
+
+.creditos-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 2rem;
+  max-width: 500px;
+  text-align: center;
+}
+
+.creditos-card h2 {
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  margin-top: 1.5rem;
+}
+
+label {
+  font-weight: 600;
+  color: var(--color-deep);
+  margin-top: 0.8rem;
+}
+
+input, select, textarea {
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-top: 0.3rem;
+}
+
+button {
+  margin-top: 1.5rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover {
+  background-color: var(--color-accent);
+}
+
+.footer {
+  background-color: var(--color-deep);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}

@@ -1,0 +1,215 @@
+:root {
+  --color-primary: #6B21A8;
+  --color-accent:  #A855F7;
+  --color-soft:    #E9D5FF;
+  --color-deep:    #4C1D95;
+}
+
+body {
+  background-color: var(--color-soft);
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  color: #2a1b3d;
+}
+
+/* Header */
+.topbar {
+  background-color: var(--color-deep);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-link, .account-btn {
+  color: white;
+  margin-left: 1rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav-link:hover, .account-btn:hover {
+  color: var(--color-accent);
+}
+
+/* Hero */
+.hero {
+  background-color: var(--color-primary);
+  color: white;
+  text-align: center;
+  padding: 5rem 1rem;
+}
+.btn {
+  background-color: var(--color-accent);
+  color: white;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn:hover {
+  background-color: var(--color-deep);
+}
+
+/* Servicios */
+.services {
+  background-color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.services h3 {
+  color: var(--color-deep);
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.card {
+  background-color: var(--color-soft);
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  width: 300px;
+  padding: 2rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+.icon {
+  font-size: 2rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+.card h4 {
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Imagen promo */
+.promo {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.promo img {
+  max-width: 80%;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--color-deep);
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Panel lateral */
+.panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+  overflow-y: auto;
+  transition: right 0.4s ease;
+  z-index: 50;
+}
+.panel:target {
+  right: 0;
+}
+.panel-content {
+  padding: 2rem;
+}
+.close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 1.8rem;
+  text-decoration: none;
+  color: var(--color-deep);
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.avatar {
+  background-color: var(--color-accent);
+  color: white;
+  font-weight: bold;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+.actions div {
+  text-align: center;
+  color: var(--color-deep);
+}
+.actions i {
+  font-size: 1.2rem;
+  color: var(--color-primary);
+}
+.menu a {
+  display: block;
+  color: var(--color-deep);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+.menu a:hover {
+  color: var(--color-primary);
+}
+.logout {
+  display: block;
+  width: 100%;
+  background-color: var(--color-soft);
+  color: var(--color-primary);
+  font-weight: bold;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  margin-top: 1.5rem;
+  cursor: pointer;
+}
+.logout:hover {
+  background-color: var(--color-accent);
+  color: white;
+}
+.card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  background-color: var(--color-soft);
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  width: 300px;
+  padding: 2rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  background-color: #f3e8ff;
+}

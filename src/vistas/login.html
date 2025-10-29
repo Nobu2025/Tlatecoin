@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <main>
+        <form action="#" method="post">
+            <h2 class="titulo-formulario">Iniciar sesión</h2>
+
+            <div class="form-group">
+                <label for="correo">Correo:</label>
+                <input type="email" id="correo" name="correo" placeholder="Ingrese su correo electrónico" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contra">Contraseña:</label>
+                <input type="password" id="contra" name="contra" placeholder="Ingrese su contraseña" required>
+            </div>
+
+            <!-- Enlace "Olvidé mi contraseña" -->
+            <div class="olvide-contra">
+                <a href="recuContraseña.html">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="submit">Entrar</button>
+
+            <div class="login-link">
+                <p>¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Wallet - Tlatebank</title>
+  <link rel="stylesheet" href="../css/wallets.css" />
+  <script src="https://kit.fontawesome.com/a2d9d5c6a0.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Tlatebank</h1>
+  </header>
+
+  <main class="container">
+    <section class="wallet-summary">
+      <h2>Mi Wallet</h2>
+      <div class="balance-card">
+        <p>Saldo total:</p>
+        <h1>1,254.32 <span>TLT</span></h1>
+        <p class="network">Red: Ethereum (ERC-20)</p>
+        <p class="address">Dirección: 0x82Fa4b3cB345a9e45C1a0bFb...</p>
+      </div>
+    </section>
+
+    <section class="transactions">
+      <h3>Movimientos recientes</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Monto</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>27/10/2025</td>
+            <td><i class="fa-solid fa-arrow-up"></i> Envío</td>
+            <td>-50 TLT</td>
+            <td class="status success">Completado</td>
+          </tr>
+          <tr>
+            <td>26/10/2025</td>
+            <td><i class="fa-solid fa-arrow-down"></i> Depósito</td>
+            <td>+300 TLT</td>
+            <td class="status success">Completado</td>
+          </tr>
+          <tr>
+            <td>25/10/2025</td>
+            <td><i class="fa-solid fa-sync"></i> Conversión</td>
+            <td>100 USDC → 150 TLT</td>
+            <td class="status pending">Pendiente</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Tlatebank. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

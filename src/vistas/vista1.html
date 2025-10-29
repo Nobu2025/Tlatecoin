@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TlaliPay · Tlatecoin — Login / Dashboard</title>
+  <meta name="description" content="Interfaz de autenticación híbrida (email + wallet) para Tlatecoin / TlaliPay — prototipo HTML + TailwindCSS" />
+  <!-- Tailwind Play CDN for rapid prototyping -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Small custom styles for the demo */
+    .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(6px); }
+    .brand-accent { color: #7C4A2A; } /* tierra / color cálido */
+    .brand-bg { background: linear-gradient(90deg,#FFF9F2 0%, #FFF7EE 100%); }
+  </style>
+</head>
+<body class="min-h-screen antialiased bg-gradient-to-b from-white via-gray-50 to-gray-100 text-gray-800">
+
+  <!-- Container -->
+  <div class="max-w-6xl mx-auto p-6">
+
+    <!-- Header / Nav -->
+    <header class="flex items-center justify-between py-4">
+      <div class="flex items-center gap-4">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl brand-bg flex items-center justify-center shadow-md">
+            <!-- simple symbolic logo (agave / raíz) -->
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C9 6 6 7 5 10C4 13 6 15 9 15C12 15 14 13 15 10C16 7 13 6 12 2Z" fill="#7C4A2A"/>
+              <circle cx="12" cy="18" r="3" fill="#B76E4A"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-semibold">TlaliPay</h1>
+            <div class="text-sm text-gray-500">powered by <span class="font-medium brand-accent">Tlatecoin (TLT)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-600">
+        <a href="#dashboard" class="nav-link">Inicio</a>
+        <a href="#loan" class="nav-link">Microcréditos</a>
+        <a href="#remit" class="nav-link">Remesas</a>
+        <a href="#payments" class="nav-link">Pagos</a>
+        <a href="#wallet" class="nav-link">Mi Wallet</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="btnConnectWalletTop" class="px-4 py-2 rounded-lg border shadow-sm text-sm bg-white hover:bg-gray-50">Conectar Wallet</button>
+        <button id="openLogin" class="px-4 py-2 rounded-lg text-white bg-[#7C4A2A] hover:bg-[#6b3f26]">Iniciar / Registrarse</button>
+      </div>
+    </header>
+
+    <main class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left: Welcome / Dashboard preview -->
+      <section class="lg:col-span-7 p-6 rounded-2xl shadow-sm glass">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-2xl font-bold">Bienvenido a TlaliPay</h2>
+            <p class="mt-1 text-gray-600">Servicios: microcréditos, remesas y pagos con respaldo comunitario de Tlatecoin.</p>
+          </div>
+          <div class="text-right">
+            <div class="text-sm text-gray-500">Cuenta</div>
+            <div id="userLabel" class="mt-1 font-medium">Invitado</div>
+          </div>
+        </div>
+
+        <!-- Quick action cards -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <article class="p-4 rounded-xl border bg-white shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold">Saldo TLT</h3>
+                <div id="balance" class="mt-2 text-2xl font-bold">0.00 TLT</div>
+                <div class="text-xs text-gray-500">Equivalente: $0.00 MXN</div>
+              </div>
+              <div class="text-right">
+                <button id="quickSend" class="px-3 py-2 rounded-lg bg-[#F7EAE1] text-[#7C4A2A] text-sm">Enviar</button>
+                <button id="quickLoan" class="mt-2 px-3 py-2 rounded-lg bg-[#F7EAE1] text-[#7C4A2A] text-sm">Solicitar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-4 rounded-xl border bg-white shadow-sm">
+            <h3 class="font-semibold">Estado de tu último crédito</h3>
+            <div id="loanSummary" class="mt-3 text-sm text-gray-700">No tienes créditos activos</div>
+            <div class="mt-3 text-xs text-gray-500">Paga a tiempo y mejora tu score comunitario.</div>
+          </article>
+
+        </div>
+
+        <!-- Recent activity -->
+        <div class="mt-6">
+          <h4 class="font-semibold">Actividad reciente</h4>
+          <div id="activityList" class="mt-3 space-y-2 text-sm text-gray-700">
+            <div class="p-3 rounded-lg bg-white border">No hay actividad todavía.</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right: Authentication panel (Login/Register) -->
+      <aside class="lg:col-span-5 p-6 rounded-2xl shadow-sm bg-white">
+
+        <div id="authWrapper">
+          <!-- Tabs -->
+          <div class="flex items-center gap-2 mb-4">
+            <button id="tabLogin" class="tab-btn flex-1 py-2 rounded-lg bg-[#7C4A2A] text-white">Iniciar sesión</button>
+            <button id="tabRegister" class="tab-btn flex-1 py-2 rounded-lg border text-[#7C4A2A]">Registrarse</button>
+          </div>
+
+          <!-- Login form -->
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label class="text-sm font-medium">Email</label>
+              <input id="loginEmail" type="email" required class="mt-1 w-full border rounded px-3 py-2" placeholder="tu@correo.com" />
+            </div>
+            <div>
+              <label class="text-sm font-medium">Contraseña</label>
+              <input id="loginPass" type="password" required class="mt-1 w-full border rounded px-3 py-2" placeholder="••••••••" />
+            </div>
+
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-2 text-sm"><input id="rememberCheck" type="checkbox" class="w-4 h-4"/> Recuérdame</label>
+              <a href="#" class="text-sm text-[#7C4A2A]">Olvidé mi contraseña</a>
+            </div>
+
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 py-2 px-4 rounded-lg text-white bg-[#7C4A2A]">Entrar</button>
+              <button id="btnConnectWallet" type="button" class="flex-1 py-2 px-4 rounded-lg border">Conectar Wallet</button>
+            </div>
+          </form>
+
+          <!-- Register form (hidden by default) -->
+          <form id="registerForm" class="space-y-4 hidden">
+            <div>
+              <label class="text-sm font-medium">Nombre completo</label>
+              <input id="regName" type="text" required class="mt-1 w-full border rounded px-3 py-2" placeholder="Nombre y apellido" />
+            </div>
+            <div>
+              <label class="text-sm font-medium">Email</label>
+              <input id="regEmail" type="email" required class="mt-1 w-full border rounded px-3 py-2" placeholder="tu@correo.com" />
+            </div>
+            <div>
+              <label class="text-sm font-medium">Contraseña</label>
+              <input id="regPass" type="password" required class="mt-1 w-full border rounded px-3 py-2" placeholder="Mínimo 8 caracteres" />
+            </div>
+            <div>
+              <label class="text-sm font-medium">Confirmar contraseña</label>
+              <input id="regPass2" type="password" required class="mt-1 w-full border rounded px-3 py-2" placeholder="Vuelve a escribir tu contraseña" />
+            </div>
+
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 py-2 px-4 rounded-lg text-white bg-[#7C4A2A]">Crear cuenta</button>
+              <button id="btnConnectWalletReg" type="button" class="flex-1 py-2 px-4 rounded-lg border">Vincular Wallet</button>
+            </div>
+
+            <div class="text-xs text-gray-500">Al registrarte aceptas los términos y políticas de TlaliPay.</div>
+          </form>
+
+        </div>
+
+        <!-- Small help / benefits -->
+        <div class="mt-6 border-t pt-4 text-sm text-gray-600">
+          <h4 class="font-semibold">¿Por qué crear una cuenta híbrida?</h4>
+          <ul class="mt-2 space-y-1 list-inside list-disc">
+            <li>Recupera acceso por email si pierdes la wallet.</li>
+            <li>Firma transacciones con tu wallet para mayor seguridad.</li>
+            <li>Accede a microcréditos y historial de remesas.</li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-sm text-gray-500 text-center">© 2025 TlaliPay · Tlatecoin (TLT) — Hecho con 🇲🇽</footer>
+
+  </div>
+
+
+  <!-- Modals / small widgets -->
+  <div id="walletModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-xl p-6 shadow-lg">
+      <h3 class="text-lg font-semibold">Conectar Wallet</h3>
+      <p class="mt-2 text-sm text-gray-600">Conecta tu extensión Polkadot.js o una wallet compatible para firmar transacciones.</p>
+      <div class="mt-4 grid gap-3">
+        <button id="usePolkadot" class="py-2 px-4 rounded-lg border">Polkadot.js / Talisman</button>
+        <button id="useMeta" class="py-2 px-4 rounded-lg border">MetaMask (bridge EVM)</button>
+        <button id="closeWalletModal" class="mt-2 py-2 px-4 rounded-lg bg-[#7C4A2A] text-white">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Simple client-side UI logic for the prototype views ---
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const authWrapper = document.getElementById('authWrapper');
+    const userLabel = document.getElementById('userLabel');
+    const balanceEl = document.getElementById('balance');
+    const loanSummary = document.getElementById('loanSummary');
+    const activityList = document.getElementById('activityList');
+
+    // Toggle tabs
+    tabLogin.addEventListener('click', ()=>{ tabLogin.classList.add('bg-[#7C4A2A]','text-white'); tabLogin.classList.remove('border'); tabRegister.classList.remove('bg-[#7C4A2A]','text-white'); loginForm.classList.remove('hidden'); registerForm.classList.add('hidden'); });
+    tabRegister.addEventListener('click', ()=>{ tabRegister.classList.add('bg-[#7C4A2A]','text-white'); tabRegister.classList.remove('border'); tabLogin.classList.remove('bg-[#7C4A2A]','text-white'); registerForm.classList.remove('hidden'); loginForm.classList.add('hidden'); });
+
+    // Basic localStorage-based account store (for interface demo only)
+    const ACCOUNTS_KEY = 'tlalipay_accounts_v1';
+    function getAccounts(){ return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)||'{}'); }
+    function saveAccounts(obj){ localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(obj)); }
+
+    // Register handler
+    document.getElementById('registerForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
+      const pass2 = document.getElementById('regPass2').value;
+      if(pass.length < 8){ alert('La contraseña debe tener al menos 8 caracteres'); return; }
+      if(pass !== pass2){ alert('Las contraseñas no coinciden'); return; }
+      const acc = getAccounts();
+      if(acc[email]){ alert('Ya existe una cuenta con ese correo'); return; }
+      acc[email] = { name, email, pass, wallet: null, balance: 0, loans: [] };
+      saveAccounts(acc);
+      alert('Cuenta creada. Ahora puedes iniciar sesión y vincular tu wallet.');
+      tabLogin.click();
+    });
+
+    // Login handler
+    document.getElementById('loginForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const acc = getAccounts();
+      if(!acc[email] || acc[email].pass !== pass){ alert('Correo o contraseña inválidos'); return; }
+      // set session (localStorage simple)
+      localStorage.setItem('tlali_session', email);
+      loadSession();
+      alert('Sesión iniciada');
+    });
+
+    // Session loader
+    function loadSession(){
+      const sess = localStorage.getItem('tlali_session');
+      if(!sess) return;
+      const acc = getAccounts()[sess];
+      if(!acc) return;
+      userLabel.textContent = acc.name || acc.email;
+      balanceEl.textContent = (acc.balance||0).toFixed(2) + ' TLT';
+      if(acc.loans && acc.loans.length>0){ loanSummary.textContent = acc.loans[acc.loans.length-1].status + ' — ' + acc.loans[acc.loans.length-1].amount + ' TLT'; }
+      // activity list
+      activityList.innerHTML = '';
+      if(acc.activity && acc.activity.length){
+        acc.activity.slice().reverse().forEach(it=>{
+          const div = document.createElement('div'); div.className='p-3 rounded-lg bg-white border'; div.textContent = it; activityList.appendChild(div);
+        });
+      } else {
+        activityList.innerHTML = '<div class="p-3 rounded-lg bg-white border">Sin actividad registrada</div>';
+      }
+    }
+
+    // Quick UI buttons -> open login if not signed
+    document.getElementById('openLogin').addEventListener('click', ()=>{ window.scrollTo({top:0,behavior:'smooth'}); document.getElementById('tabLogin').click(); });
+    document.getElementById('btnConnectWallet').addEventListener('click', ()=>{ openWalletModal(); });
+    document.getElementById('btnConnectWalletReg').addEventListener('click', ()=>{ openWalletModal(); });
+    document.getElementById('btnConnectWalletTop').addEventListener('click', ()=>{ openWalletModal(); });
+
+    // Wallet modal
+    const walletModal = document.getElementById('walletModal');
+    function openWalletModal(){ walletModal.classList.remove('hidden'); walletModal.classList.add('flex'); }
+    function closeWalletModal(){ walletModal.classList.add('hidden'); walletModal.classList.remove('flex'); }
+    document.getElementById('closeWalletModal').addEventListener('click', ()=>closeWalletModal());
+    document.getElementById('usePolkadot').addEventListener('click', ()=>{ // UI-only: in real app integrate polkadot extension
+      const sess = localStorage.getItem('tlali_session');
+      if(!sess){ alert('Inicia sesión primero para vincular tu wallet'); return; }
+      const accs = getAccounts(); accs[sess].wallet = 'polkadot:0x...'; accs[sess].balance = (accs[sess].balance||0) + 50; // demo credit
+      accs[sess].activity = accs[sess].activity||[]; accs[sess].activity.push('Wallet vinculada: Polkadot.js — +50 TLT promocionales');
+      saveAccounts(accs);
+      loadSession(); closeWalletModal(); alert('Wallet vinculada (demo)');
+    });
+    document.getElementById('useMeta').addEventListener('click', ()=>{ const sess = localStorage.getItem('tlali_session'); if(!sess){ alert('Inicia sesión primero para vincular tu wallet'); return; } const accs = getAccounts(); accs[sess].wallet = 'metamask:0x...'; accs[sess].balance = (accs[sess].balance||0) + 50; accs[sess].activity = accs[sess].activity||[]; accs[sess].activity.push('Wallet vinculada: MetaMask — +50 TLT promocionales'); saveAccounts(accs); loadSession(); closeWalletModal(); alert('Wallet vinculada (demo)'); });
+
+    // initialize UI
+    (function init(){ loadSession(); })();
+
+    // small helpers to auto-fill quick actions (demo)
+    document.getElementById('quickLoan').addEventListener('click', ()=>{ alert('Ir a Microcréditos — vista pendiente (en desarrollo)'); });
+    document.getElementById('quickSend').addEventListener('click', ()=>{ alert('Ir a Remesas — vista pendiente (en desarrollo)'); });
+
+  </script>
+
+</body>
+</html>

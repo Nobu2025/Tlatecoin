@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagos | Tlatebank</title>
+  <link rel="stylesheet" href="../css/pagos.css">
+  <script src="https://kit.fontawesome.com/a2d9d5c6a0.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Tlatebank</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="remesas.html">Remesas</a>
+      <a href="microcreditos.html">Microcréditos</a>
+      <a href="#" class="active">Pagos</a>
+    </nav>
+  </header>
+
+  <section class="pagos-container">
+    <div class="pagos-card">
+      <h2><i class="fa-solid fa-credit-card"></i> Realiza un Pago</h2>
+      <p>Paga con Tlatecoin en tiendas o servicios conectados.</p>
+
+      <form class="formulario">
+        <label>Dirección del destinatario:</label>
+        <input type="text" placeholder="Ej. 0xABCD1234...">
+
+        <label>Monto a pagar (TLC):</label>
+        <input type="number" placeholder="Ej. 150">
+
+        <label>Concepto del pago:</label>
+        <input type="text" placeholder="Ej. Servicio de streaming">
+
+        <button type="submit">Enviar Pago</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Tlatebank. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>

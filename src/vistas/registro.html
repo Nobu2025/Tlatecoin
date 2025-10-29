@@ -1,0 +1,48 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <main class="contenedor">
+        <form action="#" method="post" class="formulario">
+            <h2 class="titulo-formulario">Registro de usuario</h2>
+
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre(s)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="apellidos">Apellidos:</label>
+                <input type="text" id="apellidos" name="apellidos" placeholder="Ingrese sus apellidos" required>
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo:</label>
+                <input type="email" id="correo" name="correo" placeholder="Ingrese su correo electrónico" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contra">Contraseña:</label>
+                <input type="password" id="contra" name="contra" placeholder="Ingrese una contraseña" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contra1">Confirmar contraseña:</label>
+                <input type="password" id="contra1" name="contra1" placeholder="Confirme su contraseña" required>
+            </div>
+
+            <button type="submit" class="btn-registrar" ><a href="login.html">Registrarse</a></button>
+
+            <div class="login-link">
+                <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
+

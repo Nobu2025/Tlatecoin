@@ -1,0 +1,79 @@
+:root {
+  --color-primary: #6B21A8;
+  --color-accent:  #A855F7;
+  --color-soft:    #E9D5FF;
+  --color-deep:    #4C1D95;
+}
+body {
+  background-color: var(--color-soft);
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+}
+.topbar {
+  background-color: var(--color-deep);
+  color: white;
+  padding: 1rem 2rem;
+}
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.wallet-summary h2 {
+  color: var(--color-deep);
+  text-align: center;
+}
+.balance-card {
+  text-align: center;
+  background-color: var(--color-soft);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+}
+.balance-card h1 {
+  color: var(--color-primary);
+  margin: 0.5rem 0;
+}
+.balance-card span {
+  font-size: 1.2rem;
+}
+.network, .address {
+  color: var(--color-deep);
+  font-size: 0.9rem;
+}
+.transactions {
+  margin-top: 2rem;
+}
+.transactions h3 {
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+th {
+  color: var(--color-deep);
+}
+.status.success {
+  color: green;
+  font-weight: 600;
+}
+.status.pending {
+  color: orange;
+  font-weight: 600;
+}
+.footer {
+  text-align: center;
+  background-color: var(--color-deep);
+  color: white;
+  padding: 1rem;
+}
